@@ -1,0 +1,11 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.education.madagascar",
+    "sha256_cert_fingerprints": [
+      "24:F3:9C:4D:FA:C9:A8E2:5A0:D16:E6:76:09:39:CC:3C:89:9F:94:AF:3E:17:FF:EE:4B:C2:42:84:F3:BD:2F",
+      "24F39C4DFAC9A8E25A0D16E6760939CC3C899F94AF3E17FFEE4BC24284F3BD2F"
+    ]
+  }
+}]
