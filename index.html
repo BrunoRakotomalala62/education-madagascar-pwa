@@ -142,9 +142,10 @@
   /* ── TOAST ── */
   .toast {
     position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
-    background: #1A237E; color: #fff; padding: 12px 24px; border-radius: 999px;
-    font-size: 13px; font-weight: 500; z-index: 999;
+    background: #FF9800; color: #fff; padding: 12px 24px; border-radius: 999px;
+    font-size: 13px; font-weight: 600; z-index: 999;
     box-shadow: 0 4px 16px rgba(0,0,0,.3); animation: toastIn .3s ease-out;
+    max-width: 90vw; text-align: center; cursor: pointer;
   }
   @keyframes toastIn { from { opacity:0; transform:translateX(-50%) translateY(12px); } to { opacity:1; transform:translateX(-50%) translateY(0); } }
 
@@ -222,11 +223,11 @@
 </div>
 
 <script>
-// ─� DATA ──
+// ── DATA ──
 const DATA = {
   cepe: {
     name: 'CEPE',
-    title: 'Certificat d\'Études Primaires Élémentaires',
+    title: 'Certificat d'\'Études Primaires Élémentaires',
     desc: 'Examen de fin de cycle primaire — 7ᵉ année',
     subjects: [
       { id:'malagasy', emoji:'🇲🇬', name:'Malagasy', status:'10 chapitres' },
@@ -319,35 +320,42 @@ function backToSubjects() {
   openSubject(currentExam);
 }
 
-// ── PWA INSTALL ──
+// ── PWA INSTALL (robust) ──
 const isIOS = /iphone|ipad|ipod/.test(navigator.userAgent.toLowerCase());
 const isStandalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
 const installBtn = $('installBtn');
 let deferredPrompt = null;
 if (isStandalone) { installBtn.style.display = 'none'; }
-else if (isIOS) { installBtn.textContent = '➕ Ajouter'; }
 
 window.addEventListener('beforeinstallprompt', (e) => {
   e.preventDefault(); deferredPrompt = e;
   installBtn.textContent = '📲 Installer';
-  installBtn.style.background = 'rgba(76,175,80,.3)';
+  installBtn.style.background = 'rgba(76,175,80,.4)';
+  installBtn.style.cursor = 'pointer';
 });
+
 installBtn.addEventListener('click', async () => {
   if (deferredPrompt) {
-    deferredPrompt.prompt();
-    const { outcome } = await deferredPrompt.userChoice;
-    if (outcome === 'accepted') installBtn.style.display = 'none';
+    try {
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      console.log('PWA install outcome:', outcome);
+      if (outcome === 'accepted') installBtn.style.display = 'none';
+    } catch(e) { console.warn('PWA prompt failed:', e); }
     deferredPrompt = null;
-  } else if (isIOS) {
-    showToast('📱 Appuyez sur Partager → Sur l\'écran d\'accueil');
+    return;
+  }
+  if (isIOS) {
+    showToast('📱 Appuyez sur Partager → “Sur l\'écran d\'accueil”');
   } else {
-    showToast('📱 Ouvrez le menu Chrome ⋮ → Installer l\'application');
+    showToast('📱 Menu Chrome ⋮ → “Installer l\'application” ou “Ajouter à l\'écran d\'accueil”', 5000);
   }
 });
 window.addEventListener('appinstalled', () => { installBtn.style.display = 'none'; });
-function showToast(msg) {
-  const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg;
-  document.body.appendChild(t); setTimeout(() => t.remove(), 3500);
+function showToast(msg, dur) {
+  const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; t.style.cursor = 'pointer';
+  t.onclick = () => t.remove();
+  document.body.appendChild(t); setTimeout(() => t.remove(), dur || 4000);
 }
 
 // ── SERVICE WORKER ──
