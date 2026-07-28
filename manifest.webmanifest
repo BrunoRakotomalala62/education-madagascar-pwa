@@ -1,0 +1,25 @@
+{
+  "name": "Éducation Madagascar",
+  "short_name": "Éducation Mada",
+  "description": "Ressources éducatives pour les examens CEPE, BEPC et Baccalauréat à Madagascar. 100% hors ligne.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0D1B3E",
+  "theme_color": "#1A237E",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any maskable"
+    }
+  ]
+}
