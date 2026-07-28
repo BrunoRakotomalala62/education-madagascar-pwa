@@ -6,155 +6,66 @@
 <meta name="theme-color" content="#1A237E" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<meta name="apple-mobile-web-app-title" content="Éducation Mada" />
+<meta name="apple-mobile-web-app-title" content="EduMad" />
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="icon" href="icon-192.png" />
 <link rel="apple-touch-icon" href="icon-192.png" />
-<title>Éducation Madagascar</title>
+<title>Education Madagascar</title>
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { height: 100%; overflow: hidden; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    background: #0D1B3E;
-    color: #fff;
-    display: flex; align-items: center; justify-content: center;
-    padding: env(safe-area-inset-top, 0) 16px env(safe-area-inset-bottom, 0);
-    -webkit-user-select: none; user-select: none;
-  }
-  .app { width: 100%; max-width: 420px; height: 100vh; max-height: 900px; display: flex; flex-direction: column; }
-
-  /* ── HEADER ── */
-  .header { display: flex; align-items: center; gap: 12px; padding: 8px 0 16px; flex-shrink: 0; }
-  .logo {
-    width: 46px; height: 46px; border-radius: 14px;
-    background: linear-gradient(135deg, #1A237E, #0D47A1);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 20px; font-weight: bold;
-    box-shadow: 0 4px 12px rgba(26,35,126,.4);
-  }
-  .title { font-size: 17px; font-weight: 700; letter-spacing: -.3px; }
-  .subtitle { font-size: 11px; color: #90A4AE; margin-top: 1px; }
-  .install-btn {
-    margin-left: auto; padding: 8px 14px; border-radius: 999px; border: none;
-    background: rgba(255,255,255,.12); color: #fff; font-size: 12px; font-weight: 600; cursor: pointer;
-    transition: all .2s; white-space: nowrap;
-    backdrop-filter: blur(10px);
-  }
-  .install-btn:hover { background: rgba(255,255,255,.2); }
-
-  /* ── FLAG BAR ── */
-  .flag { height: 3px; border-radius: 2px; margin-bottom: 20px; display: flex; overflow: hidden; flex-shrink: 0; }
-  .flag div { flex: 1; }
-  .flag .f1 { background: #fff; }
-  .flag .f2 { background: #E53935; }
-  .flag .f3 { background: #4CAF50; }
-
-  /* ── SCREENS ── */
-  .screen { display: none; flex-direction: column; flex: 1; overflow: hidden; }
-  .screen.active { display: flex; }
-  .cards { display: flex; flex-direction: column; gap: 16px; flex: 1; overflow-y: auto; overflow-x: hidden; padding-bottom: 40px; }
-  .cards::-webkit-scrollbar { display: none; }
-
-  /* ── CARD ── */
-  .card {
-    position: relative; border-radius: 20px; overflow: hidden;
-    min-height: 130px; cursor: pointer; transition: transform .2s, box-shadow .2s;
-    display: flex; flex-direction: column; justify-content: flex-end;
-    padding: 24px 20px;
-    box-shadow: 0 8px 32px rgba(0,0,0,.3);
-  }
-  .card:active { transform: scale(.97); }
-  .card::before {
-    content: ''; position: absolute; inset: 0;
-    transition: opacity .3s;
-  }
-  .card:hover::before { opacity: .85; }
-  .card-bg { position: absolute; inset: 0; z-index: 0; }
-  .card-bg svg { width: 100%; height: 100%; }
-  .card-content { position: relative; z-index: 1; }
-  .card-icon {
-    font-size: 36px; margin-bottom: 8px;
-    width: 56px; height: 56px; border-radius: 16px;
-    background: rgba(255,255,255,.15); backdrop-filter: blur(4px);
-    display: flex; align-items: center; justify-content: center;
-  }
-  .card-level {
-    font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px;
-    opacity: .8; margin-bottom: 4px;
-  }
-  .card-title { font-size: 22px; font-weight: 800; letter-spacing: -.5px; }
-  .card-desc { font-size: 12px; opacity: .7; margin-top: 4px; }
-  .card-arrow {
-    position: absolute; right: 20px; bottom: 24px; z-index: 1;
-    width: 32px; height: 32px; border-radius: 50%;
-    background: rgba(255,255,255,.2); backdrop-filter: blur(4px);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 16px;
-  }
-
-  /* ── SUBJECT LIST ── */
-  .back-btn {
-    display: inline-flex; align-items: center; gap: 6px;
-    background: rgba(255,255,255,.1); border: none; color: #fff;
-    padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer;
-    margin-bottom: 16px; width: fit-content;
-  }
-  .screen-title {
-    font-size: 24px; font-weight: 800; margin-bottom: 4px; flex-shrink: 0;
-  }
-  .screen-sub { font-size: 12px; color: #90A4AE; margin-bottom: 20px; flex-shrink: 0; }
-  .subjects { display: flex; flex-direction: column; gap: 10px; flex: 1; overflow-y: auto; padding-bottom: 40px; }
-  .subjects::-webkit-scrollbar { display: none; }
-  .subject-item {
-    display: flex; align-items: center; gap: 14px;
-    padding: 16px; border-radius: 16px;
-    background: rgba(255,255,255,.06); backdrop-filter: blur(4px);
-    border: 1px solid rgba(255,255,255,.08);
-    cursor: pointer; transition: background .15s;
-  }
-  .subject-item:active { background: rgba(255,255,255,.12); }
-  .subject-emoji {
-    width: 44px; height: 44px; border-radius: 12px;
-    background: rgba(255,255,255,.1);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 22px; flex-shrink: 0;
-  }
-  .subject-name { font-size: 15px; font-weight: 600; }
-  .subject-status { font-size: 11px; color: #90A4AE; margin-top: 2px; }
-  .subject-arrow { margin-left: auto; color: #90A4AE; }
-
-  /* ── DETAIL SCREEN ── */
-  .detail-content { flex: 1; overflow-y: auto; padding-bottom: 30px; }
-  .detail-content::-webkit-scrollbar { display: none; }
-  .detail-badge {
-    display: inline-block; padding: 6px 12px; border-radius: 999px;
-    font-size: 11px; font-weight: 600; margin-bottom: 12px;
-    background: rgba(255,255,255,.1); letter-spacing: .5px;
-  }
-  .lesson-card {
-    padding: 20px; border-radius: 16px; margin-bottom: 12px;
-    background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.08);
-  }
-  .lesson-card h3 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
-  .lesson-card p { font-size: 13px; color: #90A4AE; line-height: 1.5; }
-
-  /* ── TOAST ── */
-  .toast {
-    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
-    background: #FF9800; color: #fff; padding: 12px 24px; border-radius: 999px;
-    font-size: 13px; font-weight: 600; z-index: 999;
-    box-shadow: 0 4px 16px rgba(0,0,0,.3); animation: toastIn .3s ease-out;
-    max-width: 90vw; text-align: center; cursor: pointer;
-  }
-  @keyframes toastIn { from { opacity:0; transform:translateX(-50%) translateY(12px); } to { opacity:1; transform:translateX(-50%) translateY(0); } }
-
-  /* ── COMING SOON ── */
-  .coming-soon {
-    text-align: center; padding: 40px 20px; color: #90A4AE;
-  }
-  .coming-soon .icon { font-size: 48px; margin-bottom: 12px; }
-  .coming-soon h3 { font-size: 16px; color: #fff; margin-bottom: 4px; }
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:#0D1B3E;color:#fff;display:flex;align-items:center;justify-content:center;padding:env(safe-area-inset-top,0) 16px env(safe-area-inset-bottom,0);-webkit-user-select:none;user-select:none}
+.app{width:100%;max-width:420px;height:100%;display:flex;flex-direction:column}
+.header{display:flex;align-items:center;gap:12px;padding:8px 0 16px;flex-shrink:0}
+.logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#1A237E,#0D47A1);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:bold;box-shadow:0 4px 12px rgba(26,35,126,.4)}
+.title{font-size:17px;font-weight:700;letter-spacing:-.3px}
+.subtitle{font-size:11px;color:#90A4AE;margin-top:1px}
+.install-btn{margin-left:auto;padding:8px 14px;border-radius:999px;border:none;background:rgba(255,255,255,.12);color:#fff;font-size:12px;font-weight:600;cursor:pointer;transition:all .2s;white-space:nowrap;backdrop-filter:blur(10px)}
+.install-btn:hover{background:rgba(255,255,255,.2)}
+.install-btn.ready{background:rgba(76,175,80,.4)}
+.flag{height:3px;border-radius:2px;margin-bottom:20px;display:flex;overflow:hidden;flex-shrink:0}
+.flag div{flex:1}
+.flag .f1{background:#fff}
+.flag .f2{background:#E53935}
+.flag .f3{background:#4CAF50}
+.screen{display:none;flex-direction:column;flex:1;overflow:hidden}
+.screen.active{display:flex}
+.cards{display:flex;flex-direction:column;gap:16px;flex:1;overflow-y:auto;overflow-x:hidden;padding-bottom:40px}
+.cards::-webkit-scrollbar{display:none}
+.card{position:relative;border-radius:20px;overflow:hidden;min-height:130px;cursor:pointer;transition:transform .2s,box-shadow .2s;display:flex;flex-direction:column;justify-content:flex-end;padding:24px 20px;box-shadow:0 8px 32px rgba(0,0,0,.3)}
+.card:active{transform:scale(.97)}
+.card::after{content:'';position:absolute;top:-30px;right:-20px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,0.08)}
+.card-content{position:relative;z-index:1}
+.card-icon{font-size:36px;margin-bottom:8px;width:56px;height:56px;border-radius:16px;background:rgba(255,255,255,.15);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center}
+.card-label{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;opacity:.8;margin-bottom:4px}
+.card-title{font-size:22px;font-weight:800;letter-spacing:-.5px}
+.card-desc{font-size:12px;opacity:.7;margin-top:4px}
+.card-arrow{position:absolute;right:20px;bottom:24px;z-index:1;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.2);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;font-size:16px}
+.back-btn{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);border:none;color:#fff;padding:8px 16px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;margin-bottom:16px;width:fit-content}
+.screen-title{font-size:24px;font-weight:800;margin-bottom:4px;flex-shrink:0}
+.screen-sub{font-size:12px;color:#90A4AE;margin-bottom:20px;flex-shrink:0}
+.subjects{display:flex;flex-direction:column;gap:10px;flex:1;overflow-y:auto;padding-bottom:40px}
+.subjects::-webkit-scrollbar{display:none}
+.subject-item{display:flex;align-items:center;gap:14px;padding:16px;border-radius:16px;background:rgba(255,255,255,.06);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.08);cursor:pointer;transition:background .15s}
+.subject-item:active{background:rgba(255,255,255,.12)}
+.subject-emoji{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.subject-name{font-size:15px;font-weight:600}
+.subject-status{font-size:11px;color:#90A4AE;margin-top:2px}
+.subject-arrow{margin-left:auto;color:#90A4AE}
+.detail-content{flex:1;overflow-y:auto;padding-bottom:30px}
+.detail-content::-webkit-scrollbar{display:none}
+.detail-badge{display:inline-block;padding:6px 12px;border-radius:999px;font-size:11px;font-weight:600;margin-bottom:12px;background:rgba(255,255,255,.1);letter-spacing:.5px}
+.lesson-card{padding:20px;border-radius:16px;margin-bottom:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08)}
+.lesson-card h3{font-size:15px;font-weight:700;margin-bottom:6px}
+.lesson-card p{font-size:13px;color:#90A4AE;line-height:1.5}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#FF9800;color:#fff;padding:12px 24px;border-radius:999px;font-size:13px;font-weight:600;z-index:999;box-shadow:0 4px 16px rgba(0,0,0,.3);animation:toastIn .3s ease-out;max-width:90vw;text-align:center;cursor:pointer}
+@keyframes toastIn{from{opacity:0;transform:translateX(-50%) translateY(12px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+.coming-soon{text-align:center;padding:40px 20px;color:#90A4AE}
+.coming-soon .icon{font-size:48px;margin-bottom:12px}
+.coming-soon h3{font-size:16px;color:#fff;margin-bottom:4px}
+.footer{text-align:center;padding:16px 0;font-size:10px;opacity:.4}
+.offline-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:rgba(76,175,80,.2);color:#81C784;font-size:10px;font-weight:600;border:1px solid rgba(76,175,80,.3)}
+.dot{width:6px;height:6px;border-radius:50%;background:#4CAF50}
 </style>
 </head>
 <body>
@@ -162,50 +73,46 @@
   <div class="header">
     <div class="logo">🎓</div>
     <div>
-      <div class="title">Éducation Madagascar</div>
+      <div class="title">Education Madagascar</div>
       <div class="subtitle">Ressources 100% hors ligne</div>
     </div>
     <button id="installBtn" class="install-btn">📲 Installer</button>
   </div>
-
   <div class="flag"><div class="f1"></div><div class="f2"></div><div class="f3"></div></div>
 
-  <!-- ── HOME SCREEN ── -->
   <div id="homeScreen" class="screen active">
     <div class="cards">
-      <div class="card" style="background:linear-gradient(135deg,#1B5E20,#2E7D32)" onclick="openSubject('cepe')">
+      <div class="card" style="background:linear-gradient(135deg,#1B5E20,#2E7D32)" onclick="goLevel('cepe')">
         <div class="card-content">
           <div class="card-icon">📘</div>
-          <div class="card-level">Certificat d'Études Primaires</div>
+          <div class="card-label">Certificat</div>
           <div class="card-title">CEPE</div>
-          <div class="card-desc">Primaire — 7 matières</div>
+          <div class="card-desc">Primaire — 7 matieres</div>
         </div>
         <div class="card-arrow">→</div>
       </div>
-
-      <div class="card" style="background:linear-gradient(135deg,#E65100,#F57C00)" onclick="openSubject('bepc')">
+      <div class="card" style="background:linear-gradient(135deg,#E65100,#F57C00)" onclick="goLevel('bepc')">
         <div class="card-content">
           <div class="card-icon">📙</div>
-          <div class="card-level">Brevet d'Études du Premier Cycle</div>
+          <div class="card-label">Brevet</div>
           <div class="card-title">BEPC</div>
-          <div class="card-desc">Collège — 8 matières</div>
+          <div class="card-desc">College — 8 matieres</div>
         </div>
         <div class="card-arrow">→</div>
       </div>
-
-      <div class="card" style="background:linear-gradient(135deg,#1A237E,#283593)" onclick="openSubject('bac')">
+      <div class="card" style="background:linear-gradient(135deg,#1A237E,#283593)" onclick="goLevel('bac')">
         <div class="card-content">
           <div class="card-icon">📕</div>
-          <div class="card-level">Baccalauréat de l'Enseignement Secondaire</div>
-          <div class="card-title">BACCALAURÉAT</div>
-          <div class="card-desc">Lycée — Série Générale · 10 matières</div>
+          <div class="card-label">Baccalaureat</div>
+          <div class="card-title">BAC</div>
+          <div class="card-desc">Lycee — Serie Generale · 10 matieres</div>
         </div>
         <div class="card-arrow">→</div>
       </div>
     </div>
+    <div class="footer"><span class="offline-badge"><span class="dot"></span> Fonctionne hors ligne</span></div>
   </div>
 
-  <!-- ── SUBJECT LIST SCREEN ── -->
   <div id="subjectScreen" class="screen">
     <button class="back-btn" onclick="goHome()">← Retour</button>
     <div class="screen-title" id="subjectTitle"></div>
@@ -213,9 +120,8 @@
     <div class="subjects" id="subjectList"></div>
   </div>
 
-  <!-- ── DETAIL SCREEN ── -->
   <div id="detailScreen" class="screen">
-    <button class="back-btn" onclick="backToSubjects()">← Retour aux matières</button>
+    <button class="back-btn" onclick="goBack()">← Retour aux matieres</button>
     <div class="screen-title" id="detailTitle"></div>
     <div class="screen-sub" id="detailSub"></div>
     <div class="detail-content" id="detailContent"></div>
@@ -223,146 +129,114 @@
 </div>
 
 <script>
-// ── DATA ──
-const DATA = {
-  cepe: {
-    name: 'CEPE',
-    title: 'Certificat d'\'Études Primaires Élémentaires',
-    desc: 'Examen de fin de cycle primaire — 7ᵉ année',
-    subjects: [
-      { id:'malagasy', emoji:'🇲🇬', name:'Malagasy', status:'10 chapitres' },
-      { id:'francais', emoji:'🇫🇷', name:'Français', status:'8 chapitres' },
-      { id:'maths', emoji:'🔢', name:'Mathématiques', status:'12 chapitres' },
-      { id:'sciences', emoji:'🔬', name:'Sciences', status:'6 chapitres' },
-      { id:'geographie', emoji:'🌍', name:'Géographie', status:'5 chapitres' },
-      { id:'histoire', emoji:'📜', name:'Histoire', status:'4 chapitres' },
-      { id:'education', emoji:'💡', name:'Éducation civique', status:'3 chapitres' }
-    ]
-  },
-  bepc: {
-    name: 'BEPC',
-    title: 'Brevet d\'Études du Premier Cycle',
-    desc: 'Examen de fin de cycle collège — 3ᵉ',
-    subjects: [
-      { id:'malagasy', emoji:'🇲🇬', name:'Malagasy', status:'12 chapitres' },
-      { id:'francais', emoji:'🇫🇷', name:'Français', status:'10 chapitres' },
-      { id:'maths', emoji:'🔢', name:'Mathématiques', status:'14 chapitres' },
-      { id:'pc', emoji:'⚛️', name:'Physique-Chimie', status:'8 chapitres' },
-      { id:'svt', emoji:'🧬', name:'SVT', status:'7 chapitres' },
-      { id:'hg', emoji:'🗺️', name:'Histoire-Géographie', status:'9 chapitres' },
-      { id:'anglais', emoji:'🇬🇧', name:'Anglais', status:'8 chapitres' },
-      { id:'education', emoji:'💡', name:'Éducation civique', status:'4 chapitres' }
-    ]
-  },
-  bac: {
-    name: 'BACCALAURÉAT',
-    title: 'Baccalauréat Général',
-    desc: 'Examen de fin de cycle secondaire — Terminale',
-    subjects: [
-      { id:'philo', emoji:'🤔', name:'Philosophie', status:'15 chapitres' },
-      { id:'malagasy', emoji:'🇲🇬', name:'Malagasy', status:'12 chapitres' },
-      { id:'francais', emoji:'🇫🇷', name:'Français', status:'10 chapitres' },
-      { id:'maths', emoji:'📐', name:'Mathématiques', status:'16 chapitres' },
-      { id:'pc', emoji:'⚛️', name:'Physique-Chimie', status:'12 chapitres' },
-      { id:'svt', emoji:'🧬', name:'SVT', status:'10 chapitres' },
-      { id:'gg', emoji:'🗺️', name:'Histoire-Géographie', status:'12 chapitres' },
-      { id:'anglais', emoji:'🇬🇧', name:'Anglais', status:'10 chapitres' },
-      { id:'espagnol', emoji:'🇪🇸', name:'Espagnol', status:'6 chapitres' },
-      { id:'eps', emoji:'🏃', name:'EPS', status:'5 chapitres' }
-    ]
-  }
+var current=null;
+function $(id){return document.getElementById(id);}
+function showScreen(id){document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active');});$(id).classList.add('active');}
+function goHome(){current=null;showScreen('homeScreen');}
+
+var DATA={
+ cepe:{name:'CEPE',title:'Certificat Etudes Primaires Elementaires',desc:'Examen de fin de cycle primaire',subjects:[
+  {id:'malagasy',emoji:'MG',name:'Malagasy',status:'10 chapitres'},
+  {id:'francais',emoji:'FR',name:'Francais',status:'8 chapitres'},
+  {id:'maths',emoji:'MATHS',name:'Mathematiques',status:'12 chapitres'},
+  {id:'sciences',emoji:'SCI',name:'Sciences',status:'6 chapitres'},
+  {id:'geo',emoji:'GEO',name:'Geographie',status:'5 chapitres'},
+  {id:'histoire',emoji:'HIS',name:'Histoire',status:'4 chapitres'},
+  {id:'civique',emoji:'CIV',name:'Education civique',status:'3 chapitres'}
+ ]},
+ bepc:{name:'BEPC',title:'Brevet du Premier Cycle',desc:'Examen de fin de cycle college',subjects:[
+  {id:'malagasy',emoji:'MG',name:'Malagasy',status:'12 chapitres'},
+  {id:'francais',emoji:'FR',name:'Francais',status:'10 chapitres'},
+  {id:'maths',emoji:'MATHS',name:'Mathematiques',status:'14 chapitres'},
+  {id:'pc',emoji:'PC',name:'Physique-Chimie',status:'8 chapitres'},
+  {id:'svt',emoji:'SVT',name:'SVT',status:'7 chapitres'},
+  {id:'hg',emoji:'HG',name:'Histoire-Geographie',status:'9 chapitres'},
+  {id:'anglais',emoji:'EN',name:'Anglais',status:'8 chapitres'},
+  {id:'civique',emoji:'CIV',name:'Education civique',status:'4 chapitres'}
+ ]},
+ bac:{name:'BACCALAUREAT',title:'Baccalaureat General',desc:'Examen de fin de cycle secondaire',subjects:[
+  {id:'philo',emoji:'PHIL',name:'Philosophie',status:'15 chapitres'},
+  {id:'malagasy',emoji:'MG',name:'Malagasy',status:'12 chapitres'},
+  {id:'francais',emoji:'FR',name:'Francais',status:'10 chapitres'},
+  {id:'maths',emoji:'MATHS',name:'Mathematiques',status:'16 chapitres'},
+  {id:'pc',emoji:'PC',name:'Physique-Chimie',status:'12 chapitres'},
+  {id:'svt',emoji:'SVT',name:'SVT',status:'10 chapitres'},
+  {id:'hg',emoji:'HG',name:'Histoire-Geographie',status:'12 chapitres'},
+  {id:'anglais',emoji:'EN',name:'Anglais',status:'10 chapitres'},
+  {id:'espagnol',emoji:'ES',name:'Espagnol',status:'6 chapitres'},
+  {id:'eps',emoji:'EPS',name:'EPS',status:'5 chapitres'}
+ ]}
 };
 
-// ── NAV ──
-let currentExam = null;
-function $(id) { return document.getElementById(id); }
-function showScreen(id) {
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  $(id).classList.add('active');
-}
-function goHome() { showScreen('homeScreen'); currentExam = null; }
-function openSubject(exam) {
-  currentExam = exam;
-  const d = DATA[exam];
-  $('subjectTitle').textContent = d.title;
-  $('subjectSub').textContent = d.desc;
-  $('subjectList').innerHTML = d.subjects.map(s => `
-    <div class="subject-item" onclick="openDetail('${exam}','${s.id}')">
-      <div class="subject-emoji">${s.emoji}</div>
-      <div>
-        <div class="subject-name">${s.name}</div>
-        <div class="subject-status">${s.status}</div>
-      </div>
-      <div class="subject-arrow">→</div>
-    </div>
-  `).join('');
-  showScreen('subjectScreen');
-}
-function openDetail(exam, subjId) {
-  const s = DATA[exam].subjects.find(x => x.id === subjId);
-  if (!s) return;
-  $('detailTitle').textContent = s.emoji + ' ' + s.name;
-  $('detailSub').textContent = DATA[exam].name + ' — ' + s.status;
-  $('detailContent').innerHTML = `
-    <span class="detail-badge">📍 ${DATA[exam].name}</span>
-    <div class="coming-soon">
-      <div class="icon">📝</div>
-      <h3>${s.name} — ${DATA[exam].name}</h3>
-      <p style="margin-top:8px">Les fiches de révision, exercices et annales pour cette matière sont en cours de préparation.</p>
-      <p style="margin-top:4px;font-size:12px;">✨ Restez connecté — les contenus arrivent bientôt !</p>
-    </div>
-  `;
-  showScreen('detailScreen');
-}
-function backToSubjects() {
-  if (!currentExam) { goHome(); return; }
-  // Re-render subject list
-  openSubject(currentExam);
+function goLevel(lvl){
+ current=lvl;
+ var d=DATA[lvl];
+ $('subjectTitle').textContent=d.title;
+ $('subjectSub').textContent=d.desc;
+ $('subjectList').innerHTML='';
+ for(var i=0;i<d.subjects.length;i++){
+  var s=d.subjects[i];
+  var el=document.createElement('div');
+  el.className='subject-item';
+  el.innerHTML='<div class="subject-emoji">'+s.emoji+'</div><div><div class="subject-name">'+s.name+'</div><div class="subject-status">'+s.status+'</div></div><div class="subject-arrow">→</div>';
+  (function(l,sid){el.onclick=function(){goDetail(l,sid);};})(lvl,s.id);
+  $('subjectList').appendChild(el);
+ }
+ showScreen('subjectScreen');
 }
 
-// ── PWA INSTALL (robust) ──
-const isIOS = /iphone|ipad|ipod/.test(navigator.userAgent.toLowerCase());
-const isStandalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
-const installBtn = $('installBtn');
-let deferredPrompt = null;
-if (isStandalone) { installBtn.style.display = 'none'; }
+function goDetail(lvl,sid){
+ var d=DATA[lvl];
+ var s=null;
+ for(var i=0;i<d.subjects.length;i++){if(d.subjects[i].id===sid){s=d.subjects[i];break;}}
+ if(!s)return;
+ $('detailTitle').textContent=s.emoji+' '+s.name;
+ $('detailSub').textContent=d.name+' - '+s.status;
+ $('detailContent').innerHTML='<span class="detail-badge">* '+d.name+'</span><div class="coming-soon"><div class="icon">📝</div><h3>'+s.name+' - '+d.name+'</h3><p style="margin-top:8px">Les fiches de revision, exercices et annales pour cette matiere sont en cours de preparation.</p><p style="margin-top:4px;font-size:12px;">* Restez connecte - les contenus arrivent bientot!</p></div>';
+ showScreen('detailScreen');
+}
 
-window.addEventListener('beforeinstallprompt', (e) => {
-  e.preventDefault(); deferredPrompt = e;
-  installBtn.textContent = '📲 Installer';
-  installBtn.style.background = 'rgba(76,175,80,.4)';
-  installBtn.style.cursor = 'pointer';
+function goBack(){
+ if(!current){goHome();return;}
+ goLevel(current);
+}
+
+// PWA install
+var isIOS=/iphone|ipad|ipod/.test(navigator.userAgent.toLowerCase());
+var isSA=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+var ib=$('installBtn');
+var dp=null;
+if(isSA){ib.style.display='none';}
+
+window.addEventListener('beforeinstallprompt',function(e){
+ e.preventDefault();dp=e;
+ ib.textContent='📲 Installer';
+ ib.classList.add('ready');
 });
 
-installBtn.addEventListener('click', async () => {
-  if (deferredPrompt) {
-    try {
-      deferredPrompt.prompt();
-      const { outcome } = await deferredPrompt.userChoice;
-      console.log('PWA install outcome:', outcome);
-      if (outcome === 'accepted') installBtn.style.display = 'none';
-    } catch(e) { console.warn('PWA prompt failed:', e); }
-    deferredPrompt = null;
-    return;
-  }
-  if (isIOS) {
-    showToast('📱 Appuyez sur Partager → “Sur l\'écran d\'accueil”');
-  } else {
-    showToast('📱 Menu Chrome ⋮ → “Installer l\'application” ou “Ajouter à l\'écran d\'accueil”', 5000);
-  }
+ib.addEventListener('click',async function(){
+ if(dp){
+  try{dp.prompt();var r=await dp.userChoice;if(r.outcome==='accepted')ib.style.display='none';}
+  catch(e){console.warn('PWA:',e);}
+  dp=null;return;
+ }
+ if(isIOS){
+  st('Appuyez sur Partager puis "Sur ecran accueil"');
+ }else{
+  st('Menu Chrome → "Installer application" ou "Ajouter a ecran accueil"',5000);
+ }
 });
-window.addEventListener('appinstalled', () => { installBtn.style.display = 'none'; });
-function showToast(msg, dur) {
-  const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; t.style.cursor = 'pointer';
-  t.onclick = () => t.remove();
-  document.body.appendChild(t); setTimeout(() => t.remove(), dur || 4000);
+
+window.addEventListener('appinstalled',function(){ib.style.display='none';});
+
+function st(msg,dur){
+ var t=document.createElement('div');t.className='toast';t.textContent=msg;t.style.cursor='pointer';
+ t.onclick=function(){t.remove();};
+ document.body.appendChild(t);setTimeout(function(){t.remove();},dur||4000);
 }
 
-// ── SERVICE WORKER ──
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js');
-  });
+if('serviceWorker' in navigator){
+ window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js');});
 }
 </script>
 </body>
