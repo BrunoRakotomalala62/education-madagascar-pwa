@@ -201,29 +201,31 @@ function goBack(){
  goLevel(current);
 }
 
-// PWA install
+// copie conforme du code install qui marche sur la calculatrice
 var isIOS=/iphone|ipad|ipod/.test(navigator.userAgent.toLowerCase());
 var isSA=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 var ib=$('installBtn');
 var dp=null;
 if(isSA){ib.style.display='none';}
+else if(isIOS){ib.textContent='+ Ajouter';}
 
 window.addEventListener('beforeinstallprompt',function(e){
  e.preventDefault();dp=e;
  ib.textContent='📲 Installer';
+ ib.style.background='rgba(76,175,80,.3)';
  ib.classList.add('ready');
 });
 
 ib.addEventListener('click',async function(){
  if(dp){
-  try{dp.prompt();var r=await dp.userChoice;if(r.outcome==='accepted')ib.style.display='none';}
-  catch(e){console.warn('PWA:',e);}
-  dp=null;return;
- }
- if(isIOS){
-  st('Appuyez sur Partager puis "Sur ecran accueil"');
+  dp.prompt();
+  var r=await dp.userChoice;
+  if(r.outcome==='accepted')ib.style.display='none';
+  dp=null;
+ }else if(isIOS){
+  st('Appuyez sur Partager → Sur ecran accueil');
  }else{
-  st('Menu Chrome → "Installer application" ou "Ajouter a ecran accueil"',5000);
+  st('Menu Chrome ⋮ → Installer application');
  }
 });
 
