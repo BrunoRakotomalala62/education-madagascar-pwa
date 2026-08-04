@@ -58,7 +58,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica N
 .detail-badge{display:inline-block;padding:6px 12px;border-radius:999px;font-size:11px;font-weight:600;margin-bottom:12px;background:rgba(255,255,255,.1);letter-spacing:.5px}
 .lesson-card{padding:20px;border-radius:16px;margin-bottom:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08)}
 .lesson-card h3{font-size:15px;font-weight:700;margin-bottom:6px}
-.lesson-card p{font-size:13px;color:#90A4AE;line-height:1.5}
+.lesson-card p{font-size:13px;color:#90A4AE;line-height:1.5}.detail-actions{display:flex;flex-direction:column;gap:10px;margin-top:16px}.detail-act-btn{display:flex;align-items:center;gap:12px;padding:16px 18px;border-radius:14px;text-decoration:none;transition:all .2s;border:1px solid}.detail-act-btn .act-icon{font-size:26px;width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}.detail-act-btn .act-text{flex:1}.detail-act-btn .act-title{font-size:14px;font-weight:700;color:#fff}.detail-act-btn .act-sub{font-size:11px;opacity:.7;margin-top:2px}.detail-act-btn .act-arrow{font-size:18px;opacity:.5}.act-lessons{border-color:rgba(59,130,246,.4);background:rgba(59,130,246,.12)}.act-lessons .act-icon{background:rgba(59,130,246,.25)}.act-lessons:hover{background:rgba(59,130,246,.2)}.act-subjects{border-color:rgba(245,158,11,.4);background:rgba(245,158,11,.12)}.act-subjects .act-icon{background:rgba(245,158,11,.25)}.act-subjects:hover{background:rgba(245,158,11,.2)}.act-corrections{border-color:rgba(34,197,94,.4);background:rgba(34,197,94,.12)}.act-corrections .act-icon{background:rgba(34,197,94,.25)}.act-corrections:hover{background:rgba(34,197,94,.2)}
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#FF9800;color:#fff;padding:12px 24px;border-radius:999px;font-size:13px;font-weight:600;z-index:999;box-shadow:0 4px 16px rgba(0,0,0,.3);animation:toastIn .3s ease-out;max-width:90vw;text-align:center;cursor:pointer}
 @keyframes toastIn{from{opacity:0;transform:translateX(-50%) translateY(12px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
 .coming-soon{text-align:center;padding:40px 20px;color:#90A4AE}
@@ -194,7 +194,18 @@ function goDetail(lvl,sid){
  if(!s)return;
  $('detailTitle').textContent=s.emoji+' '+s.name;
  $('detailSub').textContent=d.name+' - '+s.status;
- $('detailContent').innerHTML='<span class="detail-badge">* '+d.name+'</span><div class="coming-soon"><div class="icon">📝</div><h3>'+s.name+' - '+d.name+'</h3><p style="margin-top:8px">Les fiches de revision, exercices et annales pour cette matiere sont en cours de preparation.</p><p style="margin-top:4px;font-size:12px">* Contenu accessible hors ligne - arrive bientot!</p></div>';
+  var detailHTML='<span class="detail-badge">* '+d.name+'</span>';
+  if(lvl==='bac'&&sid==='pc'){
+   detailHTML+='<p style="font-size:13px;color:#90A4AE;margin-bottom:16px">'+s.name+' - '+d.name+'</p>';
+   detailHTML+='<div class="detail-actions">';
+   detailHTML+='<a href="#" class="detail-act-btn act-lessons" onclick="st(\'Lecons Physique serie A - bientot disponible !\')"><div class="act-icon">📖</div><div class="act-text"><div class="act-title">Lecons Physique A</div><div class="act-sub">Cours complets de Physique serie A</div></div><div class="act-arrow">→</div></a>';
+   detailHTML+='<a href="https://raw.githubusercontent.com/BrunoRakotomalala62/apk_education_mada/main/pdfs/enonces/" class="detail-act-btn act-subjects" target="_blank"><div class="act-icon">📝</div><div class="act-text"><div class="act-title">Sujets Bacc 1999-2026</div><div class="act-sub">Enonces des examens - Sciences Physiques serie A</div></div><div class="act-arrow">→</div></a>';
+   detailHTML+='<a href="https://raw.githubusercontent.com/BrunoRakotomalala62/apk_education_mada/main/pdfs/corriges/" class="detail-act-btn act-corrections" target="_blank"><div class="act-icon">✅</div><div class="act-text"><div class="act-title">Corrections Bacc 1999-2026</div><div class="act-sub">Corriges officiels - Sciences Physiques serie A</div></div><div class="act-arrow">→</div></a>';
+   detailHTML+='</div>';
+  } else {
+   detailHTML+='<div class="coming-soon"><div class="icon">📝</div><h3>'+s.name+' - '+d.name+'</h3><p style="margin-top:8px">Les fiches de revision, exercices et annales pour cette matiere sont en cours de preparation.</p><p style="margin-top:4px;font-size:12px">* Contenu accessible hors ligne - arrive bientot!</p></div>';
+  }
+  $('detailContent').innerHTML=detailHTML;
  showScreen('detailScreen');
 }
 
