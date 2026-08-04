@@ -8,6 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="EduMad" />
 <link rel="manifest" href="manifest.webmanifest" />
+<link rel="manifest" href="manifest.json" />
 <link rel="icon" href="icon-192.png" />
 <link rel="apple-touch-icon" href="icon-192.png" />
 <title>Education Madagascar</title>
@@ -192,7 +193,7 @@ function goDetail(lvl,sid){
  if(!s)return;
  $('detailTitle').textContent=s.emoji+' '+s.name;
  $('detailSub').textContent=d.name+' - '+s.status;
- $('detailContent').innerHTML='<span class="detail-badge">* '+d.name+'</span><div class="coming-soon"><div class="icon">📝</div><h3>'+s.name+' - '+d.name+'</h3><p style="margin-top:8px">Les fiches de revision, exercices et annales pour cette matiere sont en cours de preparation.</p><p style="margin-top:4px;font-size:12px;">* Restez connecte - les contenus arrivent bientot!</p></div>';
+ $('detailContent').innerHTML='<span class="detail-badge">* '+d.name+'</span><div class="coming-soon"><div class="icon">📝</div><h3>'+s.name+' - '+d.name+'</h3><p style="margin-top:8px">Les fiches de revision, exercices et annales pour cette matiere sont en cours de preparation.</p><p style="margin-top:4px;font-size:12px">* Contenu accessible hors ligne - arrive bientot!</p></div>';
  showScreen('detailScreen');
 }
 
@@ -201,7 +202,7 @@ function goBack(){
  goLevel(current);
 }
 
-// copie conforme du code install qui marche sur la calculatrice
+// PWA Install
 var isIOS=/iphone|ipad|ipod/.test(navigator.userAgent.toLowerCase());
 var isSA=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 var ib=$('installBtn');
@@ -237,8 +238,26 @@ function st(msg,dur){
  document.body.appendChild(t);setTimeout(function(){t.remove();},dur||4000);
 }
 
+// Service Worker avec gestion de mise à jour
 if('serviceWorker' in navigator){
- window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js');});
+ window.addEventListener('load',function(){
+  navigator.serviceWorker.register('sw.js').then(function(reg){
+   console.log('✅ SW enregistré, scope:', reg.scope);
+   // Vérifier les mises à jour du SW
+   reg.addEventListener('updatefound', function(){
+    var newWorker = reg.installing;
+    newWorker.addEventListener('statechange', function(){
+     if(newWorker.state === 'installed' && navigator.serviceWorker.controller){
+      // Nouveau SW dispo — on rafraîchit
+      console.log('🔄 Nouvelle version dispo, rechargement...');
+      setTimeout(function(){window.location.reload();}, 1000);
+     }
+    });
+   });
+  }).catch(function(err){
+   console.warn('SW registration:', err);
+  });
+ });
 }
 </script>
 </body>
