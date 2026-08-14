@@ -50,7 +50,7 @@
     .intro { color: #90A4AE; font-size: 13px; line-height: 1.5; margin-bottom: 22px; }
     .level-list { display: flex; flex-direction: column; gap: 12px; }
     .level-button {
-      width: 100%; border: 1px solid rgba(255,255,255,.12); border-radius: 16px;
+      width: 100%; border: 1px solid rgba(255,255,255,.12); border-radius: 16px; text-decoration: none;
       padding: 17px 18px; display: flex; align-items: center; gap: 14px;
       color: #fff; background: linear-gradient(135deg, rgba(26,35,126,.9), rgba(13,71,161,.72));
       box-shadow: 0 8px 24px rgba(0,0,0,.22); cursor: pointer; text-align: left;
@@ -104,11 +104,11 @@
       <p class="intro">Choisissez votre niveau pour accéder aux ressources de mathématiques.</p>
 
       <div class="level-list">
-        <button class="level-button" type="button" onclick="window.location.href='6eme.html'">
+        <a class="level-button" href="Cours/6eme/lecon/leçon-math-6eme.pdf" target="_blank" rel="noopener" type="application/pdf" aria-label="Ouvrir le PDF de mathématiques 6ème">
           <span class="level-icon">📐</span>
-          <span class="level-text"><span class="level-title">Mathématiques 6ème</span><span class="level-subtitle">Cours et exercices de 6ème</span></span>
+          <span class="level-text"><span class="level-title">Mathématiques 6ème</span><span class="level-subtitle">Ouvrir la leçon PDF</span></span>
           <span class="level-arrow" aria-hidden="true">→</span>
-        </button>
+        </a>
         <button class="level-button" type="button" onclick="showComingSoon('Mathématiques 5ème')">
           <span class="level-icon">📐</span>
           <span class="level-text"><span class="level-title">Mathématiques 5ème</span><span class="level-subtitle">Cours et exercices de 5ème</span></span>
