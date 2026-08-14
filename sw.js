@@ -1,5 +1,5 @@
-// Service Worker — Éducation Madagascar PWA (v6)
-const C = 'education-mada-v6';
+// Service Worker — Éducation Madagascar PWA (v7)
+const C = 'education-mada-v7';
 
 // Assets à pré-cacher pour le mode hors-ligne
 const PRECACHE = [
@@ -38,8 +38,20 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
 
+  // PDF : Cache-First pour l’affichage immédiat, y compris hors connexion
+  if (e.request.url.toLowerCase().includes('.pdf')) {
+    e.respondWith(
+      caches.match(e.request).then(cached =>
+        cached || fetch(e.request).then(res => {
+          const clone = res.clone();
+          caches.open(C).then(c => c.put(e.request, clone));
+          return res;
+        })
+      )
+    );
+  }
   // Assets statiques : Cache-First
-  if (e.request.destination === 'image' ||
+  else if (e.request.destination === 'image' ||
       e.request.destination === 'style' ||
       e.request.destination === 'manifest' ||
       e.request.url.includes('icon-')) {
