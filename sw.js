@@ -1,11 +1,13 @@
-// Service Worker — Éducation Madagascar PWA (v2)
-const C = 'education-mada-v3';
+// Service Worker — Éducation Madagascar PWA (v4)
+const C = 'education-mada-v4';
 
 // Assets à pré-cacher pour le mode hors-ligne
 const PRECACHE = [
   '/',
   '/index.html',
   '/classe-intermediaire.html',
+  '/6eme.html',
+  '/Cours/6eme/lecon/leçon-math-6eme.pdf',
   '/manifest.webmanifest',
   '/manifest.json',
   '/icon-192.png',
